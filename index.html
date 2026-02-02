@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiyasa's Dine-out | Premium Dining</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES & THEME --- */
+        :root {
+            --primary: #FF6B6B;       /* Coral Red */
+            --primary-dark: #EE5253;
+            --secondary: #48DBFB;     /* Bright Cyan */
+            --accent: #FECA57;        /* Warm Yellow */
+            --dark: #222f3e;
+            --text: #576574;
+            --light: #f7f1e3;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --font-head: 'Fredoka', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            --font-logo: 'Pacifico', cursive;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background-color: var(--light); color: var(--text); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: var(--font-head); color: var(--dark); }
+        button { font-family: var(--font-head); cursor: pointer; transition: 0.3s; }
+        
+        /* --- UTILS --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn {
+            background: var(--primary); color: white; border: none; padding: 10px 24px;
+            border-radius: 50px; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            display: inline-block; text-decoration: none;
+        }
+        .btn:hover { transform: translateY(-3px); background: var(--primary-dark); }
+        .section-padding { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; position: relative; }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px; background: var(--primary);
+            margin: 10px auto 0; border-radius: 2px;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; inset: 0; background: var(--white); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.5s;
+        }
+        .loader-spinner {
+            width: 60px; height: 60px; border: 5px solid #f3f3f3; border-top: 5px solid var(--primary);
+            border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100; padding: 15px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; position: relative; }
+        .logo { font-family: var(--font-logo); font-size: 1.6rem; color: var(--primary); display: flex; align-items: center; gap: 8px; z-index: 102; }
+        .logo i { background: var(--accent); color: var(--white); width: 35px; height: 35px; display: flex; justify-content: center; align-items: center; border-radius: 50%; font-size: 1rem; }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 1.1rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .nav-icons { display: flex; gap: 20px; align-items: center; z-index: 102; }
+        .cart-trigger { position: relative; font-size: 1.4rem; color: var(--dark); cursor: pointer; }
+        .cart-count { 
+            position: absolute; top: -8px; right: -10px; background: var(--primary); color: white;
+            font-size: 0.75rem; width: 20px; height: 20px; display: flex; justify-content: center; 
+            align-items: center; border-radius: 50%; font-weight: bold; border: 2px solid white;
+        }
+
+        /* Mobile Menu Button (Hidden on Desktop) */
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; z-index: 102; }
+
+        /* --- HERO --- */
+        .hero {
+            height: 90vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+            padding: 0 20px;
+        }
+        
+        /* Floating Animation */
+        @keyframes floatText {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-content h1 { 
+            font-size: 4rem; 
+            margin-bottom: 20px; 
+            color: #ffffff; /* Crisp White */
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8); /* Strong Drop Shadow */
+            animation: floatText 4s ease-in-out infinite; /* Floating Effect */
+        }
+        .hero-content p { font-size: 1.5rem; margin-bottom: 30px; font-weight: 300; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+
+        /* --- MENU SECTION --- */
+        .menu-filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+        .filter-btn {
+            background: white; border: 1px solid #ddd; padding: 10px 20px; border-radius: 30px;
+            font-weight: 600; color: var(--text); font-size: 0.95rem; white-space: nowrap;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        
+        .dish-card {
+            background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s; position: relative;
+        }
+        .dish-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .dish-img { width: 100%; height: 200px; object-fit: cover; }
+        .dish-body { padding: 20px; }
+        .dish-title { font-size: 1.15rem; margin-bottom: 5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dish-desc { font-size: 0.85rem; color: #999; margin-bottom: 15px; }
+        .dish-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+        .price { font-size: 1.25rem; color: var(--primary); font-weight: 700; }
+        .rating { color: var(--accent); font-size: 0.9rem; }
+        .dish-badge {
+            position: absolute; top: 15px; left: 15px; padding: 5px 10px; border-radius: 8px;
+            font-size: 0.75rem; font-weight: bold; text-transform: uppercase; color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .badge-veg { background: #2ecc71; }
+        .badge-nonveg { background: #e74c3c; }
+
+        /* --- REVIEWS --- */
+        .reviews-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card { background: white; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .reviewer { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .reviewer img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .review-text { font-style: italic; color: #666; line-height: 1.6; }
+        .review-form { background: white; padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 600px; margin: 40px auto 0; width: 100%; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-control { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px; font-family: inherit; }
+        
+        /* --- RESERVATION --- */
+        .reservation-section { background: url('https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center/cover; position: relative; }
+        .reservation-overlay { background: rgba(255, 255, 255, 0.95); padding: 50px; border-radius: var(--radius); max-width: 500px; margin: 0 auto; box-shadow: var(--shadow); width: 100%; }
+
+        /* --- CART SIDEBAR --- */
+        .cart-sidebar {
+            position: fixed; top: 0; right: -400px; width: 400px; height: 100vh;
+            background: white; z-index: 2500; padding: 20px; display: flex; flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px 0; }
+        .cart-item { display: flex; gap: 10px; margin-bottom: 20px; align-items: center; }
+        .cart-item img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-weight: 700; font-size: 0.95rem; }
+        .cart-item-price { color: var(--primary); font-size: 0.9rem; }
+        .cart-controls { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+        .qty-btn { width: 25px; height: 25px; border-radius: 50%; border: 1px solid #ddd; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .cart-footer { padding-top: 20px; border-top: 1px solid #eee; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; }
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2400; display: none; }
+        .overlay.active { display: block; }
+
+        /* --- CHATBOT --- */
+        .chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 2000; }
+        .chat-btn {
+            width: 65px; height: 65px; background: var(--primary); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; color: white; font-size: 1.8rem;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.5); cursor: pointer; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        .chat-window {
+            position: absolute; bottom: 80px; right: 0; width: 380px; height: 500px;
+            background: white; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            display: none; flex-direction: column; overflow: hidden; transform-origin: bottom right;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .chat-header { background: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-body { flex: 1; padding: 20px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 15px; }
+        .msg { max-width: 80%; padding: 12px 16px; border-radius: 15px; font-size: 0.95rem; line-height: 1.4; }
+        .msg.bot { background: white; border-top-left-radius: 2px; align-self: flex-start; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .msg.user { background: var(--primary); color: white; border-bottom-right-radius: 2px; align-self: flex-end; }
+        .chat-footer { padding: 15px; background: white; border-top: 1px solid #eee; display: flex; gap: 10px; }
+        .chat-input { flex: 1; border: 1px solid #ddd; padding: 10px 15px; border-radius: 25px; outline: none; }
+        
+        /* Modal for Customization */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 3000; display: none;
+            justify-content: center; align-items: center;
+        }
+        .modal-content { background: white; padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; animation: slideUp 0.3s; }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* --- PROFESSIONAL RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            .container { padding: 0 30px; }
+            .hero-content h1 { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            /* Header */
+            .logo { font-size: 1.4rem; }
+            .logo i { width: 30px; height: 30px; font-size: 0.9rem; }
+            .mobile-menu-btn { display: block; margin-left: 15px; }
+            
+            /* Nav Links (Mobile Menu) */
+            .nav-links {
+                position: absolute;
+                top: 100%; left: 0; width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                padding: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out, padding 0.3s ease;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+            }
+            .nav-links.active {
+                max-height: 300px;
+                padding: 20px 0;
+                border-top: 1px solid #f0f0f0;
+            }
+            .nav-links a {
+                width: 100%; text-align: center;
+                padding: 15px; display: block;
+                font-size: 1.2rem;
+            }
+            .nav-links a:hover { background: #f8f9fa; }
+
+            /* Hero */
+            .hero { height: 80vh; }
+            .hero-content h1 { font-size: 2.8rem; line-height: 1.2; }
+            .hero-content p { font-size: 1.1rem; padding: 0 10px; }
+
+            /* Sections */
+            .section-padding { padding: 50px 0; }
+            .section-title { font-size: 2rem; margin-bottom: 30px; }
+            
+            /* Menu */
+            .menu-grid { grid-template-columns: repeat(auto-fill, minmax(100%, 1fr)); gap: 20px; }
+            .dish-card { margin: 0 10px; } /* Add slight margin on very small screens */
+            .dish-img { height: 180px; }
+
+            /* Cart */
+            .cart-sidebar { width: 100%; right: -100%; }
+            
+            /* Reservation Form */
+            .reservation-overlay { padding: 30px 20px; }
+            .reservation-section .form-group { margin-bottom: 15px; }
+
+            /* Chat */
+            .chat-widget { bottom: 20px; right: 20px; }
+            .chat-window { width: calc(100vw - 40px); height: 60vh; right: 0; bottom: 80px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .logo { font-size: 1.2rem; }
+            .nav-wrapper { padding: 0 10px; }
+            .filter-btn { padding: 8px 15px; font-size: 0.85rem; }
+            .menu-filters { gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-spinner"></div>
+        <h2 style="font-family: var(--font-logo); color: var(--primary);">Tiyasa's Dine-out</h2>
+        <p>Preparing 500+ Dishes...</p>
+    </div>
+
+    <!-- Overlay for Sidebar -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Feast</h3>
+            <i class="fas fa-times" style="cursor: pointer; font-size: 1.2rem;" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Items injected by JS -->
+            <p style="text-align: center; color: #999; margin-top: 50px;">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn" style="width: 100%;" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Customization Modal -->
+    <div class="modal" id="custModal">
+        <div class="modal-content">
+            <h3 id="modalDishTitle">Dish Name</h3>
+            <p style="color: var(--primary); font-weight: bold; margin-bottom: 20px;" id="modalDishPrice">₹0</p>
+            
+            <div class="form-group">
+                <label>Portion Size</label>
+                <select id="modalPortion" class="form-control" onchange="updateModalPrice()">
+                    <option value="Full">Full Plate</option>
+                    <option value="Half">Half Plate (60% Price)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Customization</label>
+                <input type="text" id="modalNote" class="form-control" placeholder="Less spicy, no onions...">
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn" style="flex: 1; background: #ddd; color: #333;" onclick="closeModal()">Cancel</button>
+                <button class="btn" style="flex: 1;" onclick="addToCartConfirmed()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                Tiyasa's Dine-out
+            </div>
+            
+            <!-- Desktop Nav -->
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" onclick="closeMobileMenu()">Home</a>
+                <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+                <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+                <a href="#reservation" onclick="closeMobileMenu()">Book Table</a>
+            </nav>
+
+            <div class="nav-icons">
+                <div class="cart-trigger" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartBadge">0</span>
+                </div>
+                <!-- Mobile Hamburger -->
+                <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Flavors that Tell a Story</h1>
+            <p>Experience over 500+ Indian, Chinese & Continental delicacies.</p>
+            <a href="#menu" class="btn">View Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Grand Menu</h2>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" onclick="filterMenu('All')">All</button>
+                <button class="filter-btn" onclick="filterMenu('Indian')">Indian</button>
+                <button class="filter-btn" onclick="filterMenu('Chinese')">Chinese</button>
+                <button class="filter-btn" onclick="filterMenu('Continental')">Continental</button>
+                <button class="filter-btn" onclick="filterMenu('Dessert')">Desserts</button>
+                <button class="filter-btn" onclick="filterMenu('Beverage')">Soft Drinks</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Javascript will load 500+ generated items here -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn" style="background: var(--dark);" onclick="loadMore()">Load More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section-padding" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Customer Love</h2>
+            <div class="reviews-container" id="reviewsContainer">
+                <!-- Reviews injected here -->
+            </div>
+
+            <form class="review-form" onsubmit="submitReview(event)">
+                <h3>Write a Review</h3>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="reviewName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <select id="reviewRating" class="form-control">
+                        <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                        <option value="4">⭐⭐⭐⭐ (Good)</option>
+                        <option value="3">⭐⭐⭐ (Average)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Comment</label>
+                    <textarea id="reviewText" class="form-control" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Review</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Reservation -->
+    <section id="reservation" class="section-padding reservation-section">
+        <div class="container">
+            <div class="reservation-overlay">
+                <h2 style="text-align: center; margin-bottom: 20px;">Book a Table</h2>
+                <form onsubmit="handleReservation(event)">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Guests</label>
+                        <select class="form-control">
+                            <option>2 People</option>
+                            <option>3 People</option>
+                            <option>4 People</option>
+                            <option>5+ People</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chat-widget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span><i class="fas fa-robot"></i> Tiyasa's AI Assistant</span>
+                <i class="fas fa-times" style="cursor: pointer;" onclick="toggleChat()"></i>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="msg bot">Welcome to Tiyasa's Dine-out! 🍽️<br>I can help you build a menu for a party, find dishes under a budget, or customize your meal. Try saying "Dinner for 5 people".</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="handleChatEnter(event)">
+                <button class="btn" style="padding: 10px 15px;" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="chat-btn" onclick="toggleChat()">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. DATA GENERATION (Simulating 500+ Items) ---
+        const menuDatabase = [];
+        
+        const ingredients = {
+            Indian: ['Paneer', 'Chicken', 'Mutton', 'Aloo', 'Mushroom', 'Fish', 'Prawns', 'Mix Veg'],
+            Chinese: ['Veg', 'Chicken', 'Egg', 'Prawn', 'Tofu'],
+            Continental: ['Grilled Chicken', 'Veggie', 'Cheese', 'Pepperoni', 'Seafood'],
+            Dessert: ['Chocolate', 'Vanilla', 'Strawberry', 'Mango'],
+            Beverage: ['Fresh Lime', 'Coke', 'Iced Tea', 'Lassi']
+        };
+
+        const styles = {
+            Indian: ['Butter Masala', 'Tikka', 'Kadhai', 'Do Pyaza', 'Biryani', 'Handi', 'Lababdar', 'Curry', 'Vindaloo', 'Rogan Josh'],
+            Chinese: ['Hakka Noodles', 'Fried Rice', 'Manchurian', 'Schezwan', 'Chilly Dry', 'Hot Garlic Sauce', 'Dimsum', 'Spring Roll'],
+            Continental: ['Pizza', 'Pasta Alfredo', 'Burger', 'Sandwich', 'Steak', 'Salad', 'Lasagna', 'Risotto'],
+            Dessert: ['Ice Cream', 'Brownie', 'Mousse', 'Cake', 'Pudding', 'Tart'],
+            Beverage: ['Soda', 'Juice', 'Shake', 'Mojito']
+        };
+
+        const images = {
+            Indian: 'https://images.unsplash.com/photo-1585937421612-70a008356f36?auto=format&fit=crop&w=300&q=80',
+            Chinese: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=300&q=80',
+            Continental: 'https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=300&q=80',
+            Dessert: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=300&q=80',
+            Beverage: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80'
+        };
+
+        function generateMenu() {
+            let idCounter = 1;
+            // Loop through cuisines
+            for (const cuisine in ingredients) {
+                const ings = ingredients[cuisine];
+                const stys = styles[cuisine];
+
+                ings.forEach(ing => {
+                    stys.forEach(sty => {
+                        // Generate Price randomly between 150 and 600
+                        let basePrice = Math.floor(Math.random() * (600 - 150 + 1)) + 150;
+                        if(cuisine === 'Beverage' || cuisine === 'Dessert') basePrice = Math.floor(basePrice / 2);
+
+                        // Determine Type
+                        let type = 'veg';
+                        if (['Chicken','Mutton','Fish','Prawn','Prawns','Egg','Pepperoni','Seafood','Steak'].some(x => ing.includes(x))) {
+                            type = 'non-veg';
+                        }
+
+                        menuDatabase.push({
+                            id: idCounter++,
+                            name: `${ing} ${sty}`,
+                            category: cuisine,
+                            price: basePrice,
+                            type: type,
+                            rating: (Math.random() * (5 - 3.5) + 3.5).toFixed(1),
+                            image: images[cuisine]
+                        });
+                    });
+                });
+            }
+            // Shuffle
+            menuDatabase.sort(() => Math.random() - 0.5);
+        }
+
+        // --- 2. APP STATE ---
+        let cart = [];
+        let currentModalItem = null;
+        let displayedItems = 20; // Pagination
+        let currentFilter = 'All';
+
+        // --- 3. INIT ---
+        window.onload = function() {
+            generateMenu(); // Build 500+ items
+            renderMenu();
+            setTimeout(() => {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => document.getElementById('preloader').style.display = 'none', 500);
+            }, 1500);
+            renderReviews();
+        }
+
+        // --- MOBILE NAV LOGIC ---
+        function toggleMobileMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+        function closeMobileMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        // --- 4. RENDER MENU ---
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            
+            const filtered = currentFilter === 'All' 
+                ? menuDatabase 
+                : menuDatabase.filter(i => i.category === currentFilter);
+            
+            const toShow = filtered.slice(0, displayedItems);
+
+            toShow.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'dish-card';
+                el.innerHTML = `
+                    <span class="dish-badge ${item.type === 'veg' ? 'badge-veg' : 'badge-nonveg'}">
+                        ${item.type === 'veg' ? 'VEG' : 'NON-VEG'}
+                    </span>
+                    <img src="${item.image}" class="dish-img" alt="${item.name}">
+                    <div class="dish-body">
+                        <h3 class="dish-title">${item.name}</h3>
+                        <div class="dish-desc">${item.category} • Spicy & Fresh</div>
+                        <div class="dish-footer">
+                            <span class="price">₹${item.price}</span>
+                            <span class="rating"><i class="fas fa-star"></i> ${item.rating}</span>
+                        </div>
+                        <button class="btn" style="width:100%; margin-top:15px;" onclick="openItemModal(${item.id})">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(el);
+            });
+        }
+
+        function filterMenu(cat) {
+            currentFilter = cat;
+            displayedItems = 20; // Reset pagination
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderMenu();
+        }
+
+        function loadMore() {
+            displayedItems += 20;
+            renderMenu();
+        }
+
+        // --- 5. CART LOGIC ---
+        function openItemModal(id) {
+            currentModalItem = menuDatabase.find(i => i.id === id);
+            document.getElementById('modalDishTitle').innerText = currentModalItem.name;
+            document.getElementById('modalDishPrice').innerText = '₹' + currentModalItem.price;
+            document.getElementById('modalPortion').value = 'Full';
+            document.getElementById('modalNote').value = '';
+            document.getElementById('custModal').style.display = 'flex';
+        }
+
+        function updateModalPrice() {
+            const portion = document.getElementById('modalPortion').value;
+            const price = portion === 'Half' ? Math.ceil(currentModalItem.price * 0.6) : currentModalItem.price;
+            document.getElementById('modalDishPrice').innerText = '₹' + price;
+        }
+
+        function closeModal() {
+            document.getElementById('custModal').style.display = 'none';
+        }
+
+        function addToCartConfirmed() {
+            const portion = document.getElementById('modalPortion').value;
+            const note = document.getElementById('modalNote').value;
+            const finalPrice = portion === 'Half' ? Math.ceil(currentModalItem.price * 0.6) : currentModalItem.price;
+
+            const existing = cart.find(i => i.id === currentModalItem.id && i.portion === portion);
+            if(existing) {
+                existing.qty++;
+            } else {
+                cart.push({
+                    id: currentModalItem.id,
+                    name: currentModalItem.name,
+                    price: finalPrice,
+                    portion: portion,
+                    note: note,
+                    qty: 1,
+                    img: currentModalItem.image
+                });
+            }
+            
+            updateCartUI();
+            closeModal();
+            toggleCart(); // Show cart for feedback
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const totalEl = document.getElementById('cartTotal');
+            
+            container.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            if(cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; margin-top: 50px;">Your cart is empty.</p>';
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                count += item.qty;
+                
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <img src="${item.img}" alt="dish">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name} (${item.portion})</div>
+                        <div class="cart-item-price">₹${item.price} x ${item.qty}</div>
+                        <div style="font-size:0.8rem; color:#888;">${item.note || ''}</div>
+                        <div class="cart-controls">
+                            <div class="qty-btn" onclick="changeQty(${index}, -1)">-</div>
+                            <span>${item.qty}</span>
+                            <div class="qty-btn" onclick="changeQty(${index}, 1)">+</div>
+                            <i class="fas fa-trash" style="color: red; margin-left: auto; cursor: pointer;" onclick="removeItem(${index})"></i>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            badge.innerText = count;
+            totalEl.innerText = '₹' + total;
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if(cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const sb = document.getElementById('cartSidebar');
+            const ov = document.getElementById('overlay');
+            if(sb.classList.contains('open')) {
+                sb.classList.remove('open');
+                ov.classList.remove('active');
+            } else {
+                sb.classList.add('open');
+                ov.classList.add('active');
+            }
+        }
+
+        function checkout() {
+            if(cart.length === 0) return alert("Cart is empty!");
+            alert("Order Placed Successfully! Kitchen is preparing your meal.");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // --- 6. REVIEWS & RESERVATION ---
+        const reviews = [
+            { name: 'Rahul S.', rating: 5, text: 'Best Butter Chicken in town! The ambiance is lovely.', img: 'https://randomuser.me/api/portraits/men/32.jpg' },
+            { name: 'Priya K.', rating: 4, text: 'Loved the Chinese platter. Service was a bit slow but food made up for it.', img: 'https://randomuser.me/api/portraits/women/44.jpg' }
+        ];
+
+        function renderReviews() {
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = '';
+            reviews.forEach(r => {
+                container.innerHTML += `
+                    <div class="review-card">
+                        <div class="reviewer">
+                            <img src="${r.img}" alt="user">
+                            <div>
+                                <h4>${r.name}</h4>
+                                <div style="color:gold;">${'⭐'.repeat(r.rating)}</div>
+                            </div>
+                        </div>
+                        <p class="review-text">"${r.text}"</p>
+                    </div>
+                `;
+            });
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('reviewName').value;
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value;
+            
+            reviews.unshift({ name, rating: parseInt(rating), text, img: 'https://randomuser.me/api/portraits/lego/1.jpg' });
+            renderReviews();
+            e.target.reset();
+            alert("Review Submitted! Thank you.");
+        }
+
+        function handleReservation(e) {
+            e.preventDefault();
+            // Simulate API call
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Booking...";
+            setTimeout(() => {
+                alert("Table Reserved Successfully! Check your SMS for details.");
+                btn.innerText = originalText;
+                e.target.reset();
+            }, 1500);
+        }
+
+        // --- 7. ADVANCED CHATBOT LOGIC ---
+        let chatState = {
+            context: 'IDLE', // IDLE, GROUP_BUILD, BUDGET_FILTER
+            memory: {}
+        };
+
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleChatEnter(e) {
+            if (e.key === 'Enter') sendChat();
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const txt = input.value.trim();
+            if(!txt) return;
+            
+            addMsg(txt, 'user');
+            input.value = '';
+            
+            // Simulating AI thinking delay
+            setTimeout(() => {
+                processAI(txt);
+            }, 600);
+        }
+
+        function addMsg(txt, type) {
+            const body = document.getElementById('chatBody');
+            const div = document.createElement('div');
+            div.className = `msg ${type}`;
+            div.innerHTML = txt;
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function processAI(input) {
+            const lower = input.toLowerCase();
+            let response = "";
+
+            // --- SCENARIO 1: GROUP DINNER (Context Retention) ---
+            if (chatState.context === 'IDLE' && (lower.includes('people') || lower.includes('group'))) {
+                const numMatch = lower.match(/\d+/);
+                const count = numMatch ? numMatch[0] : 5; // Default to 5 if not specified
+                chatState.memory.people = count;
+                chatState.context = 'GROUP_PREF';
+                response = `I can design a perfect menu for ${count} people. <br>Do you want a mix of Veg and Non-Veg, or pure Veg?`;
+            }
+            else if (chatState.context === 'GROUP_PREF') {
+                const isMix = lower.includes('mix') || lower.includes('both');
+                const isVeg = lower.includes('veg') && !lower.includes('non');
+                
+                // Logic to build menu from our huge database
+                const starters = menuDatabase.filter(i => i.price < 350 && (isVeg ? i.type === 'veg' : true)).slice(0, 2);
+                const mains = menuDatabase.filter(i => i.category === 'Indian' && i.styles !== 'Biryani' && (isVeg ? i.type === 'veg' : true)).slice(0, 2);
+                
+                chatState.memory.suggestion = [...starters, ...mains];
+                
+                let html = `Here is a balanced menu for ${chatState.memory.people}:<br><b>Starters:</b><br>`;
+                starters.forEach(s => html += `- ${s.name}<br>`);
+                html += `<b>Mains:</b><br>`;
+                mains.forEach(m => html += `- ${m.name}<br>`);
+                html += `<br>Total Est: ₹${starters.reduce((a,b)=>a+b.price,0) + mains.reduce((a,b)=>a+b.price,0) + 500}.<br>Shall I add desserts?`;
+                
+                chatState.context = 'GROUP_DESSERT';
+                response = html;
+            }
+            else if (chatState.context === 'GROUP_DESSERT') {
+                if (lower.includes('yes') || lower.includes('add')) {
+                    const dessert = menuDatabase.find(i => i.name.includes('Brownie')) || menuDatabase.find(i => i.category === 'Dessert');
+                    chatState.memory.suggestion.push(dessert);
+                    response = `Added ${chatState.memory.people}x ${dessert.name}. <br><button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="addBotSuggestionToCart()">Click to Add All to Cart</button>`;
+                } else {
+                    response = "Okay! You can confirm the order.";
+                }
+                chatState.context = 'IDLE';
+            }
+
+            // --- SCENARIO 2: BUDGET & PRECISE FILTERING ---
+            else if (lower.includes('under') || lower.includes('budget')) {
+                const moneyMatch = lower.match(/(\d+)/);
+                const budget = moneyMatch ? parseInt(moneyMatch[0]) : 500;
+                const isNonVeg = lower.includes('non');
+                
+                // Advanced Filter
+                const matches = menuDatabase.filter(i => 
+                    i.price <= budget && 
+                    (isNonVeg ? i.type === 'non-veg' : true)
+                ).slice(0, 5); // Top 5
+                
+                if (matches.length > 0) {
+                    response = `Here are the top dishes under ₹${budget}:<br>`;
+                    matches.forEach(m => response += `- ${m.name} (₹${m.price})<br>`);
+                    chatState.memory.lastList = matches;
+                    response += "Which one would you like?";
+                    chatState.context = 'SELECT_ITEM';
+                } else {
+                    response = "That's a tight budget! Try ₹500?";
+                }
+            }
+
+            // --- SCENARIO 3: CONTEXTUAL SELECTION ---
+            else if (chatState.context === 'SELECT_ITEM') {
+                // If user says "the first one" or "chicken tikka"
+                const match = chatState.memory.lastList.find(i => lower.includes(i.name.toLowerCase().split(' ')[0].toLowerCase()));
+                if (match || lower.includes('first')) {
+                    const item = match || chatState.memory.lastList[0];
+                    cart.push({id: item.id, name: item.name, price: item.price, portion: 'Full', qty: 1, img: item.image});
+                    updateCartUI();
+                    response = `Added ${item.name} to your cart!`;
+                    chatState.context = 'IDLE';
+                } else {
+                    response = "Please type the name of the dish from the list above.";
+                }
+            }
+
+            // --- SCENARIO 4: GENERAL HELP ---
+            else {
+                response = "I can help with:<br>1. 'Plan dinner for 5 people'<br>2. 'Show non-veg under 300'<br>3. 'Suggest a spicy starter'<br>What do you need?";
+                chatState.context = 'IDLE';
+            }
+
+            addMsg(response, 'bot');
+        }
+
+        function addBotSuggestionToCart() {
+            const list = chatState.memory.suggestion;
+            if(!list) return;
+            list.forEach(item => {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    portion: 'Full',
+                    qty: 1, 
+                    img: item.image
+                });
+            });
+            updateCartUI();
+            toggleCart();
+            addMsg("I've added the entire menu to your cart!", 'bot');
+        }
+
+    </script>
+</body>
+</html>
